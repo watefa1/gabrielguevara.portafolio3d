@@ -14,6 +14,7 @@ if (yearElement) {
 
 addGlobalLinks();
 initProjectCardThumbnails();
+initPageTransitions();
 
 const projectPanel = document.querySelector('[data-project-folder]');
 if (projectPanel) {
@@ -51,7 +52,7 @@ async function initProjectGallery(panel, folder) {
     return;
   }
 
-  renderGallery(gallery, existingImages);
+  renderGallery(gallery, existingImages, 'gallery-' + folder);
   setupLightbox();
   setStatus(status, '');
 }
@@ -87,11 +88,15 @@ async function initProcessSection(folder) {
 
   processGrid.innerHTML = processImages
     .map(
-      (image) =>
+      (image, index) =>
         '<button class="process-item" type="button" data-lightbox-src="' +
         image.src +
         '" data-lightbox-alt="' +
         image.alt +
+        '" data-lightbox-group="process-' +
+        folder +
+        '" data-lightbox-index="' +
+        index +
         '"><img src="' +
         image.src +
         '" alt="' +
@@ -150,7 +155,7 @@ function buildAltText(baseName) {
   return processMap[baseName] || toTitle(baseName || 'image');
 }
 
-function renderGallery(container, images) {
+function renderGallery(container, images, groupName) {
   if (images.length === 1) {
     container.className = 'project-gallery project-gallery--single';
     container.innerHTML =
@@ -158,7 +163,9 @@ function renderGallery(container, images) {
       images[0].src +
       '" data-lightbox-alt="' +
       images[0].alt +
-      '"><img src="' +
+      '" data-lightbox-group="' +
+      groupName +
+      '" data-lightbox-index="0"><img src="' +
       images[0].src +
       '" alt="' +
       images[0].alt +
@@ -170,7 +177,9 @@ function renderGallery(container, images) {
   container.innerHTML =
     '<div class="gallery-carousel">' +
     '<button class="gallery-arrow gallery-arrow--prev" type="button" aria-label="Previous image">‹</button>' +
-    '<button class="gallery-item gallery-item--carousel" type="button" data-lightbox-src="" data-lightbox-alt=""><img src="" alt="" loading="lazy" /></button>' +
+    '<button class="gallery-item gallery-item--carousel" type="button" data-lightbox-src="" data-lightbox-alt="" data-lightbox-group="' +
+    groupName +
+    '" data-lightbox-index="0" data-lightbox-items=""><img src="" alt="" loading="lazy" /></button>' +
     '<button class="gallery-arrow gallery-arrow--next" type="button" aria-label="Next image">›</button>' +
     '</div>' +
     '<div class="gallery-pagination">' +
@@ -210,10 +219,11 @@ function setupCarousel(container, images) {
 
   const renderCurrent = () => {
     const current = images[index];
-    imageTag.src = current.src;
-    imageTag.alt = current.alt;
+    updateCarouselImage(imageTag, current, index !== 0);
     imageButton.dataset.lightboxSrc = current.src;
     imageButton.dataset.lightboxAlt = current.alt;
+    imageButton.dataset.lightboxIndex = String(index);
+    imageButton.dataset.lightboxItems = JSON.stringify(images);
     counter.textContent = index + 1 + '/' + images.length;
 
     dotButtons.forEach((dotButton, dotIndex) => {
@@ -243,6 +253,26 @@ function setupCarousel(container, images) {
 
   renderCurrent();
 }
+
+function updateCarouselImage(imageTag, current, animate) {
+  if (!animate) {
+    imageTag.src = current.src;
+    imageTag.alt = current.alt;
+    return;
+  }
+
+  imageTag.classList.add('is-fade-out');
+  window.setTimeout(() => {
+    imageTag.src = current.src;
+    imageTag.alt = current.alt;
+    window.requestAnimationFrame(() => {
+      imageTag.classList.remove('is-fade-out');
+    });
+  }, 120);
+}
+
+let lightboxItems = [];
+let lightboxIndex = 0;
 
 function ensureStructuredProjectInfo() {
   const metaList = document.querySelector('.project-info .meta-list');
@@ -315,8 +345,10 @@ function setupLightbox() {
 
   const modalImage = modal.querySelector('.lightbox-image');
   const closeButton = modal.querySelector('.lightbox-close');
+  const prevButton = modal.querySelector('.lightbox-prev');
+  const nextButton = modal.querySelector('.lightbox-next');
 
-  bindLightboxItems(modal, modalImage);
+  bindLightboxItems(modal, modalImage, prevButton, nextButton);
 
   if (isNewModal) {
     closeButton.addEventListener('click', closeLightbox);
@@ -329,8 +361,15 @@ function setupLightbox() {
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && modal.classList.contains('is-open')) {
         closeLightbox();
+      } else if (event.key === 'ArrowLeft' && modal.classList.contains('is-open')) {
+        navigateLightbox(-1, modalImage, prevButton, nextButton);
+      } else if (event.key === 'ArrowRight' && modal.classList.contains('is-open')) {
+        navigateLightbox(1, modalImage, prevButton, nextButton);
       }
     });
+
+    prevButton?.addEventListener('click', () => navigateLightbox(-1, modalImage, prevButton, nextButton));
+    nextButton?.addEventListener('click', () => navigateLightbox(1, modalImage, prevButton, nextButton));
   }
 
   function closeLightbox() {
@@ -339,21 +378,71 @@ function setupLightbox() {
   }
 }
 
-function bindLightboxItems(modal, modalImage) {
+function bindLightboxItems(modal, modalImage, prevButton, nextButton) {
   document.querySelectorAll('[data-lightbox-src]').forEach((item) => {
     if (item.dataset.lightboxBound === 'true') {
       return;
     }
 
     item.addEventListener('click', () => {
-      modalImage.src = item.dataset.lightboxSrc || '';
-      modalImage.alt = item.dataset.lightboxAlt || 'Project image';
+      const itemCollection = item.dataset.lightboxItems;
+      if (itemCollection) {
+        try {
+          lightboxItems = JSON.parse(itemCollection);
+        } catch {
+          lightboxItems = [{ src: item.dataset.lightboxSrc || '', alt: item.dataset.lightboxAlt || 'Project image' }];
+        }
+      } else {
+        const group = item.dataset.lightboxGroup || '';
+        lightboxItems = collectLightboxGroupItems(group);
+      }
+
+      lightboxIndex = Number(item.dataset.lightboxIndex || '0');
+      if (!Array.isArray(lightboxItems) || lightboxItems.length === 0) {
+        lightboxItems = [{ src: item.dataset.lightboxSrc || '', alt: item.dataset.lightboxAlt || 'Project image' }];
+        lightboxIndex = 0;
+      }
+
+      renderLightboxSlide(modalImage, prevButton, nextButton);
       modal.classList.add('is-open');
       document.body.classList.add('modal-open');
     });
 
     item.dataset.lightboxBound = 'true';
   });
+}
+
+function collectLightboxGroupItems(group) {
+  const items = Array.from(document.querySelectorAll('[data-lightbox-group="' + group + '"]'));
+  return items
+    .sort((a, b) => Number(a.dataset.lightboxIndex || 0) - Number(b.dataset.lightboxIndex || 0))
+    .map((item) => ({ src: item.dataset.lightboxSrc || '', alt: item.dataset.lightboxAlt || 'Project image' }))
+    .filter((item) => item.src);
+}
+
+function navigateLightbox(step, modalImage, prevButton, nextButton) {
+  if (!lightboxItems.length) {
+    return;
+  }
+
+  lightboxIndex = (lightboxIndex + step + lightboxItems.length) % lightboxItems.length;
+  renderLightboxSlide(modalImage, prevButton, nextButton);
+}
+
+function renderLightboxSlide(modalImage, prevButton, nextButton) {
+  const current = lightboxItems[lightboxIndex] || lightboxItems[0];
+  if (!current) {
+    return;
+  }
+
+  modalImage.src = current.src;
+  modalImage.alt = current.alt || 'Project image';
+
+  const showArrows = lightboxItems.length > 1;
+  if (prevButton && nextButton) {
+    prevButton.style.display = showArrows ? 'inline-flex' : 'none';
+    nextButton.style.display = showArrows ? 'inline-flex' : 'none';
+  }
 }
 
 function createLightboxModal() {
@@ -363,7 +452,7 @@ function createLightboxModal() {
   modal.setAttribute('role', 'dialog');
   modal.setAttribute('aria-modal', 'true');
   modal.innerHTML =
-    '<div class="lightbox-content"><button class="lightbox-close" type="button" aria-label="Close image">×</button><img class="lightbox-image" src="" alt="Project image" /></div>';
+    '<div class="lightbox-content"><button class="lightbox-close" type="button" aria-label="Close image">×</button><button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">‹</button><img class="lightbox-image" src="" alt="Project image" /><button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">›</button></div>';
   return modal;
 }
 
@@ -474,6 +563,32 @@ function addGlobalLinks() {
     section.appendChild(wrapper);
     footerContainer.appendChild(section);
   }
+}
+
+function initPageTransitions() {
+  document.body.classList.add('page-transition');
+  window.requestAnimationFrame(() => {
+    document.body.classList.add('is-visible');
+  });
+
+  document.querySelectorAll('a[href$=".html"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+      if (anchor.target === '_blank') {
+        return;
+      }
+
+      const href = anchor.getAttribute('href');
+      if (!href || href.startsWith('http')) {
+        return;
+      }
+
+      event.preventDefault();
+      document.body.classList.remove('is-visible');
+      window.setTimeout(() => {
+        window.location.href = href;
+      }, 170);
+    });
+  });
 }
 
 function toTitle(value) {

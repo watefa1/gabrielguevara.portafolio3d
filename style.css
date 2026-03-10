@@ -28,6 +28,44 @@ body {
   line-height: 1.5;
 }
 
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 12%, rgba(70, 110, 220, 0.16), transparent 35%),
+    radial-gradient(circle at 86% 22%, rgba(29, 170, 180, 0.12), transparent 34%),
+    linear-gradient(180deg, #0d1016, #0f1219 55%, #0d1016);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.08) 0,
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+body.page-transition {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+body.page-transition.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -93,7 +131,9 @@ a {
 
 .hero h1 {
   margin: 0.25rem 0 0;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  letter-spacing: 0.01em;
+  text-wrap: balance;
 }
 
 .hero {
@@ -102,14 +142,17 @@ a {
   border: 1px solid var(--border);
   border-radius: 14px;
   background: #121723;
-  padding: 1.2rem;
+  padding: 1.45rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
 }
 
 .hero::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(11, 15, 22, 0.15), rgba(11, 15, 22, 0.75));
+  background:
+    radial-gradient(circle at 22% -10%, rgba(98, 142, 255, 0.4), transparent 45%),
+    linear-gradient(180deg, rgba(11, 15, 22, 0.15), rgba(11, 15, 22, 0.78));
   pointer-events: none;
 }
 
@@ -157,13 +200,14 @@ a {
   background: #151b28;
   color: var(--text);
   font-size: 0.92rem;
-  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .hero-btn:hover {
   border-color: #6f88ba;
   background: #1a2336;
   transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(122, 162, 255, 0.32);
 }
 
 .gallery {
@@ -178,13 +222,46 @@ a {
   border-radius: 14px;
   background: var(--panel);
   overflow: hidden;
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: #3d4b66;
+  border-color: #5f77a8;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.card-image::before,
+.card-image::after {
+  content: '';
+  position: absolute;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-image::before {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 10, 15, 0), rgba(7, 10, 15, 0.58));
+}
+
+.card-image::after {
+  content: 'View Project';
+  left: 50%;
+  bottom: 0.85rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(140, 168, 216, 0.75);
+  border-radius: 999px;
+  padding: 0.28rem 0.64rem;
+  color: #eaf0ff;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  background: rgba(10, 15, 24, 0.68);
+}
+
+.project-card:hover .card-image::before,
+.project-card:hover .card-image::after {
+  opacity: 1;
 }
 
 .card-link {
@@ -214,7 +291,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease;
+  transition: transform 0.3s ease;
 }
 
 .project-card:hover .card-image-media {
@@ -402,7 +479,11 @@ a {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 6px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, opacity 0.25s ease;
+}
+
+.gallery-item--carousel img.is-fade-out {
+  opacity: 0.35;
 }
 
 .gallery-item:hover img,
@@ -553,6 +634,27 @@ a {
   max-width: 100%;
   max-height: 90vh;
   border-radius: 10px;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.15rem;
+  height: 2.15rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(15, 17, 21, 0.85);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.lightbox-prev {
+  left: 0.5rem;
+}
+
+.lightbox-next {
+  right: 0.5rem;
 }
 
 .lightbox-close {
