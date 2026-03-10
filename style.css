@@ -194,6 +194,10 @@ a {
 
 .hero-actions {
   margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
 }
 
 .hero-btn {
