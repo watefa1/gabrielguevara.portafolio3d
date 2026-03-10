@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gabriel Guevara | 3D Portfolio</title>
+    <meta
+      name="description"
+      content="Minimal 3D portfolio by Gabriel Guevara featuring responsive project galleries."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a class="brand" href="index.html">Gabriel Guevara</a>
+        <nav>
+          <a href="index.html" aria-current="page">Projects</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container page-content">
+      <section class="hero">
+        <div class="hero-media" aria-hidden="true"></div>
+        <p class="hero-kicker">3D Artist & Developer</p>
+        <h1>Hi, I’m Gabriel Guevara.</h1>
+        <p>I create cinematic 3D environments, mood scenes, and visual experiments in Blender.</p>
+        <div class="hero-actions">
+          <a class="hero-btn" href="#projects">View Projects</a>
+        </div>
+      </section>
+
+      <section id="projects" class="gallery" aria-label="3D Projects">
+        <article class="project-card">
+          <a href="projects/mountain.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="mountain"
+                src="projects/mountain/render.png"
+                alt="Mountain render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span>Mountain</span>
+            </div>
+            <div class="card-body">
+              <h2>Mountain</h2>
+              <p>Environment concept with multiple still renders.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a href="projects/jupiter.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="jupiter"
+                src="projects/jupiter/render.png"
+                alt="Jupiter render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span>Jupiter</span>
+            </div>
+            <div class="card-body">
+              <h2>Jupiter</h2>
+              <p>Space study with cinematic mood and lighting.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a href="projects/forest.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="forest"
+                src="projects/forest/render.png"
+                alt="Forest render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span>Forest</span>
+            </div>
+            <div class="card-body">
+              <h2>Forest</h2>
+              <p>Natural environment project with multiple views.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a href="projects/war-atmosphere.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="war-atmosphere"
+                src="projects/war-atmosphere/render.png"
+                alt="War Atmosphere render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span>War Atmosphere</span>
+            </div>
+            <div class="card-body">
+              <h2>War Atmosphere</h2>
+              <p>Cinematic environment project created in Blender.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a href="projects/garden.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="garden"
+                src="projects/garden/render.png"
+                alt="Garden render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span class="card-video-badge">Video</span>
+              <span>Garden</span>
+            </div>
+            <div class="card-body">
+              <h2>Garden</h2>
+              <p>Blender environment with still renders and a looping atmosphere video.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a href="projects/ocean.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="ocean"
+                src="projects/ocean/render.png"
+                alt="Ocean render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span class="card-video-badge">Video</span>
+              <span>Ocean</span>
+            </div>
+            <div class="card-body">
+              <h2>Ocean</h2>
+              <p>Blender ocean environment with looping YouTube showcase.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a href="projects/waves.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="waves"
+                src="projects/waves/render.png"
+                alt="Waves render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span class="card-video-badge">Video</span>
+              <span>Waves</span>
+            </div>
+            <div class="card-body">
+              <h2>Waves</h2>
+              <p>Water simulation study with video loop and still render.</p>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <a href="projects/saturn.html" class="card-link">
+            <div class="card-image">
+              <img
+                class="card-image-media"
+                data-project-thumbnail="saturn"
+                src="projects/saturn/render.png"
+                alt="Saturn render preview"
+                loading="lazy"
+                onerror="this.style.display='none'; this.parentElement.classList.add('card-image--placeholder');"
+              />
+              <span>Saturn</span>
+            </div>
+            <div class="card-body">
+              <h2>Saturn</h2>
+              <p>Space environment concept created in Blender.</p>
+            </div>
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Gabriel Guevara</p>
+      </div>
+    </footer>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
