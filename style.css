@@ -6,6 +6,12 @@
   --muted: #9aa3b2;
   --border: #2a3040;
   --accent: #7aa2ff;
+  --fx-strength: 0.7;
+  --fx-blue: 122, 162, 255;
+  --fx-cyan: 53, 195, 255;
+  --fx-noise-opacity: 0.045;
+  --fx-overlay-dark: 0.68;
+  --fx-card-zoom: 1.02;
 }
 
 * {
@@ -34,8 +40,8 @@ body::before {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(circle at 20% 12%, rgba(70, 110, 220, 0.16), transparent 35%),
-    radial-gradient(circle at 86% 22%, rgba(29, 170, 180, 0.12), transparent 34%),
+    radial-gradient(circle at 20% 12%, rgba(70, 110, 220, calc(0.16 * var(--fx-strength))), transparent 35%),
+    radial-gradient(circle at 86% 22%, rgba(29, 170, 180, calc(0.12 * var(--fx-strength))), transparent 34%),
     linear-gradient(180deg, #0d1016, #0f1219 55%, #0d1016);
 }
 
@@ -45,7 +51,7 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.08;
+  opacity: var(--fx-noise-opacity);
   background-image: repeating-linear-gradient(
     45deg,
     rgba(255, 255, 255, 0.08) 0,
@@ -143,7 +149,7 @@ a {
   border-radius: 14px;
   background: #121723;
   padding: 1.45rem;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.24);
 }
 
 .hero::after {
@@ -151,8 +157,8 @@ a {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 22% -10%, rgba(98, 142, 255, 0.4), transparent 45%),
-    linear-gradient(180deg, rgba(11, 15, 22, 0.15), rgba(11, 15, 22, 0.78));
+    radial-gradient(circle at 22% -10%, rgba(var(--fx-blue), calc(0.4 * var(--fx-strength))), transparent 45%),
+    linear-gradient(180deg, rgba(11, 15, 22, 0.14), rgba(11, 15, 22, calc(var(--fx-overlay-dark))));
   pointer-events: none;
 }
 
@@ -169,7 +175,7 @@ a {
   background-position: center;
   filter: blur(9px);
   transform: scale(1.08);
-  opacity: 0.45;
+  opacity: calc(0.45 * var(--fx-strength));
 }
 
 .hero p {
@@ -207,7 +213,7 @@ a {
   border-color: #6f88ba;
   background: #1a2336;
   transform: translateY(-1px);
-  box-shadow: 0 0 18px rgba(122, 162, 255, 0.32);
+  box-shadow: 0 0 14px rgba(var(--fx-blue), calc(0.32 * var(--fx-strength)));
 }
 
 .gallery {
@@ -227,7 +233,7 @@ a {
 
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: #5f77a8;
+  border-color: rgba(var(--fx-blue), 0.75);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
 }
 
@@ -242,7 +248,7 @@ a {
 
 .card-image::before {
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 10, 15, 0), rgba(7, 10, 15, 0.58));
+  background: linear-gradient(180deg, rgba(7, 10, 15, 0), rgba(7, 10, 15, calc(0.58 * var(--fx-strength))));
 }
 
 .card-image::after {
@@ -250,13 +256,13 @@ a {
   left: 50%;
   bottom: 0.85rem;
   transform: translateX(-50%);
-  border: 1px solid rgba(140, 168, 216, 0.75);
+  border: 1px solid rgba(var(--fx-blue), 0.75);
   border-radius: 999px;
   padding: 0.28rem 0.64rem;
   color: #eaf0ff;
   font-size: 0.78rem;
   letter-spacing: 0.02em;
-  background: rgba(10, 15, 24, 0.68);
+  background: rgba(10, 15, 24, calc(0.68 * var(--fx-strength)));
 }
 
 .project-card:hover .card-image::before,
@@ -295,7 +301,7 @@ a {
 }
 
 .project-card:hover .card-image-media {
-  transform: scale(1.04);
+  transform: scale(var(--fx-card-zoom));
 }
 
 .card-image .card-video-badge {
@@ -736,8 +742,8 @@ body.modal-open {
 }
 
 .social-link:hover {
-  border-color: #35c3ff;
-  box-shadow: 0 0 22px rgba(53, 195, 255, 0.45);
+  border-color: rgba(var(--fx-cyan), 1);
+  box-shadow: 0 0 18px rgba(var(--fx-cyan), calc(0.45 * var(--fx-strength)));
   transform: translateY(-1px);
 }
 
