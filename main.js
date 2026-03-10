@@ -1,5 +1,11 @@
 const SUPPORTED_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'];
 const PROJECT_IMAGE_BASES = ['render', 'preview', 'wireframe'];
+const PROCESS_IMAGE_BASES = [
+  { key: 'final', label: 'Final Render' },
+  { key: 'clay', label: 'Clay Render' },
+  { key: 'wireframe', label: 'Wireframe' },
+];
+const PROJECT_ORDER = ['war-atmosphere', 'mountain', 'jupiter', 'forest', 'garden', 'ocean', 'waves', 'saturn'];
 
 const yearElement = document.getElementById('year');
 if (yearElement) {
@@ -7,26 +13,35 @@ if (yearElement) {
 }
 
 addGlobalLinks();
-
 initProjectCardThumbnails();
 
 const projectPanel = document.querySelector('[data-project-folder]');
 if (projectPanel) {
-  initProjectGallery(projectPanel);
+  initProjectPage(projectPanel);
 }
 
-async function initProjectGallery(panel) {
-  const folder = panel.dataset.projectFolder;
-  const gallery = document.getElementById('projectGallery');
+async function initProjectPage(panel) {
+  const slug = panel.dataset.projectFolder;
+  if (!slug) {
+    return;
+  }
+
+  await initProjectGallery(panel, slug);
+  await initProcessSection(slug);
+  ensureStructuredProjectInfo();
+  renderProjectNavigation(slug);
+}
+
+async function initProjectGallery(panel, folder) {
+  const gallery = panel.querySelector('.project-gallery');
   const status = document.getElementById('viewerStatus');
 
-  if (!folder || !gallery) {
+  if (!gallery) {
     return;
   }
 
   setStatus(status, '');
-
-  const existingImages = await detectExistingImages(folder);
+  const existingImages = await detectExistingImages(folder, PROJECT_IMAGE_BASES);
 
   if (existingImages.length === 0) {
     gallery.className = 'project-gallery project-gallery--missing';
@@ -41,10 +56,59 @@ async function initProjectGallery(panel) {
   setStatus(status, '');
 }
 
-async function detectExistingImages(folder) {
+async function initProcessSection(folder) {
+  const projectMain = document.querySelector('.project-main');
+  if (!projectMain) {
+    return;
+  }
+
+  const processImages = await detectExistingImages(
+    folder,
+    PROCESS_IMAGE_BASES.map((entry) => entry.key)
+  );
+
+  if (processImages.length === 0) {
+    return;
+  }
+
+  let section = document.querySelector('.process-panel');
+  if (!section) {
+    section = document.createElement('section');
+    section.className = 'process-panel';
+    section.innerHTML =
+      '<h2>Process</h2><div class="process-grid" id="processGallery" aria-label="Process images"></div>';
+    projectMain.appendChild(section);
+  }
+
+  const processGrid = section.querySelector('.process-grid');
+  if (!processGrid) {
+    return;
+  }
+
+  processGrid.innerHTML = processImages
+    .map(
+      (image) =>
+        '<button class="process-item" type="button" data-lightbox-src="' +
+        image.src +
+        '" data-lightbox-alt="' +
+        image.alt +
+        '"><img src="' +
+        image.src +
+        '" alt="' +
+        image.alt +
+        '" loading="lazy" /><span>' +
+        image.alt +
+        '</span></button>'
+    )
+    .join('');
+
+  setupLightbox();
+}
+
+async function detectExistingImages(folder, baseNames) {
   const images = [];
 
-  for (const baseName of PROJECT_IMAGE_BASES) {
+  for (const baseName of baseNames) {
     const src = await findFirstExistingImage(folder, baseName);
     if (src) {
       images.push({ src, alt: buildAltText(baseName) });
@@ -75,8 +139,15 @@ function checkImageExists(src) {
 }
 
 function buildAltText(baseName) {
-  const normalized = baseName || 'image';
-  return normalized.charAt(0).toUpperCase() + normalized.slice(1);
+  const processMap = {
+    final: 'Final Render',
+    clay: 'Clay Render',
+    wireframe: 'Wireframe',
+    render: 'Main Render',
+    preview: 'Preview',
+  };
+
+  return processMap[baseName] || toTitle(baseName || 'image');
 }
 
 function renderGallery(container, images) {
@@ -99,7 +170,7 @@ function renderGallery(container, images) {
   container.innerHTML =
     '<div class="gallery-carousel">' +
     '<button class="gallery-arrow gallery-arrow--prev" type="button" aria-label="Previous image">‹</button>' +
-    '<button class="gallery-item gallery-item--carousel" type="button"><img src="" alt="" loading="lazy" /></button>' +
+    '<button class="gallery-item gallery-item--carousel" type="button" data-lightbox-src="" data-lightbox-alt=""><img src="" alt="" loading="lazy" /></button>' +
     '<button class="gallery-arrow gallery-arrow--next" type="button" aria-label="Next image">›</button>' +
     '</div>' +
     '<div class="gallery-pagination">' +
@@ -125,7 +196,14 @@ function setupCarousel(container, images) {
   let index = 0;
 
   dots.innerHTML = images
-    .map((_, dotIndex) => '<button class="gallery-dot" type="button" data-dot-index="' + dotIndex + '" aria-label="Go to image ' + (dotIndex + 1) + '"></button>')
+    .map(
+      (_, dotIndex) =>
+        '<button class="gallery-dot" type="button" data-dot-index="' +
+        dotIndex +
+        '" aria-label="Go to image ' +
+        (dotIndex + 1) +
+        '"></button>'
+    )
     .join('');
 
   const dotButtons = Array.from(dots.querySelectorAll('.gallery-dot'));
@@ -136,7 +214,7 @@ function setupCarousel(container, images) {
     imageTag.alt = current.alt;
     imageButton.dataset.lightboxSrc = current.src;
     imageButton.dataset.lightboxAlt = current.alt;
-    counter.textContent = (index + 1) + ' / ' + images.length;
+    counter.textContent = index + 1 + '/' + images.length;
 
     dotButtons.forEach((dotButton, dotIndex) => {
       dotButton.classList.toggle('is-active', dotIndex === index);
@@ -156,16 +234,75 @@ function setupCarousel(container, images) {
   dotButtons.forEach((dotButton) => {
     dotButton.addEventListener('click', () => {
       const dotIndex = Number(dotButton.dataset.dotIndex);
-      if (Number.isNaN(dotIndex)) {
-        return;
+      if (!Number.isNaN(dotIndex)) {
+        index = dotIndex;
+        renderCurrent();
       }
-
-      index = dotIndex;
-      renderCurrent();
     });
   });
 
   renderCurrent();
+}
+
+function ensureStructuredProjectInfo() {
+  const metaList = document.querySelector('.project-info .meta-list');
+  if (!metaList) {
+    return;
+  }
+
+  const requiredRows = [
+    ['Software', 'Blender'],
+    ['Engine', 'Cycles'],
+    ['Type', 'Environment / Study / Model'],
+  ];
+
+  const existingLabels = Array.from(metaList.querySelectorAll('strong')).map((node) =>
+    node.textContent?.replace(':', '').trim().toLowerCase()
+  );
+
+  requiredRows.forEach(([label, value]) => {
+    if (existingLabels.includes(label.toLowerCase())) {
+      return;
+    }
+
+    const item = document.createElement('li');
+    item.innerHTML = '<strong>' + label + ':</strong> ' + value;
+    metaList.appendChild(item);
+  });
+}
+
+function renderProjectNavigation(slug) {
+  const projectMain = document.querySelector('.project-main');
+  if (!projectMain) {
+    return;
+  }
+
+  const currentIndex = PROJECT_ORDER.indexOf(slug);
+  if (currentIndex === -1) {
+    return;
+  }
+
+  const prevSlug = PROJECT_ORDER[(currentIndex - 1 + PROJECT_ORDER.length) % PROJECT_ORDER.length];
+  const nextSlug = PROJECT_ORDER[(currentIndex + 1) % PROJECT_ORDER.length];
+
+  let nav = projectMain.querySelector('.project-bottom-nav');
+  if (!nav) {
+    nav = document.createElement('nav');
+    nav.className = 'project-bottom-nav';
+    projectMain.appendChild(nav);
+  }
+
+  nav.innerHTML =
+    '<a class="project-nav-link" href="' +
+    prevSlug +
+    '.html">← Previous Project <span>' +
+    toTitle(prevSlug) +
+    '</span></a>' +
+    '<a class="project-nav-link" href="' +
+    nextSlug +
+    '.html">Next Project → <span>' +
+    toTitle(nextSlug) +
+    '</span></a>';
 }
 
 function setupLightbox() {
@@ -324,15 +461,11 @@ function addGlobalLinks() {
       anchor.className = 'social-link';
       anchor.setAttribute('aria-label', link.label);
 
-      if (link.image) {
-        const image = document.createElement('img');
-        image.src = link.image;
-        image.alt = link.label;
-        image.loading = 'lazy';
-        anchor.appendChild(image);
-      } else {
-        anchor.innerHTML = link.icon;
-      }
+      const image = document.createElement('img');
+      image.src = link.image;
+      image.alt = link.label;
+      image.loading = 'lazy';
+      anchor.appendChild(image);
 
       wrapper.appendChild(anchor);
     });
@@ -341,4 +474,11 @@ function addGlobalLinks() {
     section.appendChild(wrapper);
     footerContainer.appendChild(section);
   }
+}
+
+function toTitle(value) {
+  return value
+    .split('-')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 }
