@@ -4,63 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Waves | Gabriel Guevara</title>
-    <meta
-      name="description"
-      content="Project showcase for Waves by Gabriel Guevara, featuring a looping YouTube video and render gallery."
-    />
+    <meta name="description" content="Water simulation study exploring movement and shoreline rhythm, with a looping process video." />
     <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../style.css" />
   </head>
-  <body>
+  <body class="detail-page" data-root="../">
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="../index.html">Gabriel Guevara</a>
-        <nav>
-          <a href="../index.html">Projects</a>
+        <a class="brand" href="../index.html">Gabriel<em> Guevara</em></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#models">Models</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+          <a class="nav-cta" href="https://gguevara.dev" target="_blank" rel="noopener noreferrer"
+            >gguevara.dev ↗</a
+          >
         </nav>
       </div>
     </header>
 
-    <main class="container page-content project-layout">
-      <section class="project-main">
-        <a class="back-link" href="../index.html">← Back to projects</a>
-
-        <section class="project-video-panel">
-          <h2>Motion Loop</h2>
-          <iframe
-            class="project-video"
-            src="https://www.youtube.com/embed/du2dfGTZsrA?autoplay=1&mute=1&loop=1&playlist=du2dfGTZsrA&rel=0"
-            title="Waves simulation video"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </section>
-
-        <section class="viewer-panel" data-project-folder="waves">
-          <h2>Project Gallery</h2>
-          <div id="projectGallery" class="project-gallery" aria-live="polite"></div>
-          <p id="viewerStatus" class="viewer-status" aria-live="polite"></p>
-        </section>
-      </section>
-
-      <aside class="project-info">
-        <h1>Waves</h1>
-        <ul class="meta-list">
-          <li><strong>Software:</strong> Blender</li>
-          <li><strong>Type:</strong> Water / Simulation Study</li>
-        </ul>
-        <p>
-          Waves project exploring water movement and shoreline rhythm, with a looping process video
-          plus a still image gallery for presentation.
-        </p>
-      </aside>
+    <main class="container project-main" id="projectDetail" data-project-slug="waves">
+      <!-- rendered by main.js from the project data -->
     </main>
+
+    <section class="section" style="padding-top: 0">
+      <div class="container">
+        <div class="project-nav" id="projectNav"><!-- prev/next injected by main.js --></div>
+      </div>
+    </section>
 
     <footer class="site-footer">
       <div class="container">
         <p>© <span id="year"></span> Gabriel Guevara</p>
+        <a href="https://gguevara.dev" target="_blank" rel="noopener noreferrer">gguevara.dev</a>
       </div>
     </footer>
 

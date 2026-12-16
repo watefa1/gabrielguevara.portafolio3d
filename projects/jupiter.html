@@ -4,39 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jupiter | Gabriel Guevara</title>
-    <meta name="description" content="Project gallery showcase for Jupiter by Gabriel Guevara." />
+    <meta name="description" content="Jupiter concept project focused on planetary mood, color and cinematic lighting, rendered in Blender." />
     <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../style.css" />
   </head>
-  <body>
+  <body class="detail-page" data-root="../">
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="../index.html">Gabriel Guevara</a>
-        <nav><a href="../index.html">Projects</a></nav>
+        <a class="brand" href="../index.html">Gabriel<em> Guevara</em></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#models">Models</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+          <a class="nav-cta" href="https://gguevara.dev" target="_blank" rel="noopener noreferrer"
+            >gguevara.dev ↗</a
+          >
+        </nav>
       </div>
     </header>
 
-    <main class="container page-content project-layout">
-      <section class="project-main">
-        <a class="back-link" href="../index.html">← Back to projects</a>
-        <section class="viewer-panel" data-project-folder="jupiter">
-          <h2>Project Gallery</h2>
-          <div id="projectGallery" class="project-gallery" aria-live="polite"></div>
-          <p id="viewerStatus" class="viewer-status" aria-live="polite"></p>
-        </section>
-      </section>
-
-      <aside class="project-info">
-        <h1>Jupiter</h1>
-        <ul class="meta-list">
-          <li><strong>Software:</strong> Blender</li>
-          <li><strong>Type:</strong> Space Study</li>
-        </ul>
-        <p>Jupiter concept project focused on planetary mood, color and lighting in a cinematic style.</p>
-      </aside>
+    <main class="container project-main" id="projectDetail" data-project-slug="jupiter">
+      <!-- rendered by main.js from the project data -->
     </main>
 
-    <footer class="site-footer"><div class="container"><p>© <span id="year"></span> Gabriel Guevara</p></div></footer>
+    <section class="section" style="padding-top: 0">
+      <div class="container">
+        <div class="project-nav" id="projectNav"><!-- prev/next injected by main.js --></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <span id="year"></span> Gabriel Guevara</p>
+        <a href="https://gguevara.dev" target="_blank" rel="noopener noreferrer">gguevara.dev</a>
+      </div>
+    </footer>
+
     <script type="module" src="../main.js"></script>
   </body>
 </html>

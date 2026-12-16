@@ -4,63 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Garden | Gabriel Guevara</title>
-    <meta
-      name="description"
-      content="Project gallery showcase for Garden by Gabriel Guevara, including a looping video atmosphere clip."
-    />
+    <meta name="description" content="A calm garden environment built in Blender, with still renders and a looping atmosphere video." />
     <link rel="icon" href="../favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="../style.css" />
   </head>
-  <body>
+  <body class="detail-page" data-root="../">
     <header class="site-header">
       <div class="container nav">
-        <a class="brand" href="../index.html">Gabriel Guevara</a>
-        <nav>
-          <a href="../index.html">Projects</a>
+        <a class="brand" href="../index.html">Gabriel<em> Guevara</em></a>
+        <nav class="nav-links" aria-label="Main">
+          <a href="../index.html#work">Work</a>
+          <a href="../index.html#models">Models</a>
+          <a href="../index.html#about">About</a>
+          <a href="../index.html#contact">Contact</a>
+          <a class="nav-cta" href="https://gguevara.dev" target="_blank" rel="noopener noreferrer"
+            >gguevara.dev ↗</a
+          >
         </nav>
       </div>
     </header>
 
-    <main class="container page-content project-layout">
-      <section class="project-main">
-        <a class="back-link" href="../index.html">← Back to projects</a>
-
-        <section class="project-video-panel">
-          <h2>Atmosphere Loop</h2>
-          <iframe
-            class="project-video"
-            src="https://www.youtube.com/embed/vriQzU8h2qI?autoplay=1&mute=1&loop=1&playlist=vriQzU8h2qI&rel=0"
-            title="Garden atmosphere video"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </section>
-
-        <section class="viewer-panel" data-project-folder="garden">
-          <h2>Project Gallery</h2>
-          <div id="projectGallery" class="project-gallery" aria-live="polite"></div>
-          <p id="viewerStatus" class="viewer-status" aria-live="polite"></p>
-        </section>
-      </section>
-
-      <aside class="project-info">
-        <h1>Garden</h1>
-        <ul class="meta-list">
-          <li><strong>Software:</strong> Blender</li>
-          <li><strong>Type:</strong> Environment / Peaceful Mood</li>
-        </ul>
-        <p>
-          A calm garden environment built in Blender, presented with still renders and a dedicated
-          looping video clip for atmosphere.
-        </p>
-      </aside>
+    <main class="container project-main" id="projectDetail" data-project-slug="garden">
+      <!-- rendered by main.js from the project data -->
     </main>
+
+    <section class="section" style="padding-top: 0">
+      <div class="container">
+        <div class="project-nav" id="projectNav"><!-- prev/next injected by main.js --></div>
+      </div>
+    </section>
 
     <footer class="site-footer">
       <div class="container">
         <p>© <span id="year"></span> Gabriel Guevara</p>
+        <a href="https://gguevara.dev" target="_blank" rel="noopener noreferrer">gguevara.dev</a>
       </div>
     </footer>
 
